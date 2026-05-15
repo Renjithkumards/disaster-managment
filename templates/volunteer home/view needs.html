@@ -1,0 +1,37 @@
+{% extends 'volunteer home/volunteerindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="\search_name">
+  <table width="200" border="1" class="table table-striped">
+    <tr>
+      <td>name</td>
+      <td colspan="2"><label>
+        <input type="text" name="textfield" required/>
+      </label></td>
+      <td colspan="2"><label>
+        <input type="submit" name="Submit" value="Search" class="btn btn-secondary" />
+      </label></td>
+    </tr>
+    <tr>
+      <td>camp</td>
+      <td>type</td>
+      <td>product</td>
+      <td>qty</td>
+      <td>date</td>
+    </tr>
+            {% for i in val %}
+
+    <tr>
+      <td>&nbsp;{{ i.Camp.Camp_Name }}</td>
+      <td>&nbsp;{{ i.Product.Category }}</td>
+      <td>&nbsp;{{ i.Product.Product_name }}</td>
+      <td> {{ i.Quantity}}</td>
+      <td>&nbsp;{{ i.Date}}</td>
+    </tr>
+            {% endfor %}
+
+  </table>
+</form>
+</body>
+{% endblock %}

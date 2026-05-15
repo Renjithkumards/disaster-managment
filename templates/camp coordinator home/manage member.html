@@ -1,0 +1,47 @@
+{% extends 'camp coordinator home/campcoordinatorindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="\search_member#about">
+  <table width="200" border="1"class="table table-striped">
+    <tr>
+      <th scope="row">name</th>
+      <td colspan="3"><label>
+        <input type="text" name="textfield" />
+      </label></td>
+      <td colspan="3"><label>
+        <input type="submit" name="Submit" value="search"class="btn btn-secondary" />
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">name</th>
+      <td>age</td>
+      <td>gender</td>
+      <td>image</td>
+      <td>Aadhar</td>
+      <td>phone</td>
+      <td>&nbsp;</td>
+    </tr>
+
+      {% for i in val %}
+
+    <tr>
+      <th >&nbsp;{{ i.First_name }} {{ i.Last_name }}</th>
+      <td >{{ i.Age }}</td>
+      <td >&nbsp;{{ i.Gender }}</td>
+      <td >&nbsp;<img src="{{ i.Image.url }}" width="100dp" height="100dp"/></td>
+      <td ><a href="{{ i.Aadhar_id.url }}" download>download</a></td>
+      <td >{{ i.Phone }}</td>
+      <td><a href="/edit_member/{{ i.id }}#about"class="btn btn-primary">edit</a>
+      <a href="/delete_member/{{ i.id }}#about"class="btn btn-success">delete</a></td>
+
+    </tr>
+      {% endfor  %}
+
+    <tr>
+      <th colspan="7" scope="row"><a href="/add_member#about"class="btn btn-danger">add new</a></th>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

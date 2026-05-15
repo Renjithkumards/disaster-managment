@@ -1,0 +1,82 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{%  extends 'admin/admin_index.html' %}
+{% block body %}
+
+
+<body>
+<form id="form1" name="form1" method="post" action="add_volunteer_post">
+  <table width="200" border="1" class="table table-striped">
+    <tr>
+      <th scope="row">Name</th>
+      <td colspan="2"><label>
+        <input type="text" name="textfield" required pattern="[A-Z a-z.]{3,25}"/>
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Phone</th>
+      <td colspan="2"><label>
+        <input type="text" name="textfield2" required pattern="[6789][0-9]{9}"/>
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Email</th>
+      <td colspan="2"><label>
+        <input type="text" name="textfield3" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}"/>
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Gender</th>
+      <td><label>
+        <input name="radiobutton" type="radio" value="M" checked="checked"/>
+      m</label></td>
+      <td><label>
+        <input name="radiobutton" type="radio" value="F" />
+      f</label></td>
+        </tr>
+      <th scope="row">Address</th>
+      <td colspan="2"><label>
+        <input type="text" name="textfield70" required/>
+      </label></td>
+    </tr>
+    </tr>
+      <th scope="row">Place</th>
+      <td colspan="2"><label>
+        <input type="text" name="textfield7" required  pattern="[A-Z a-z.]{3,25}"/>
+      </label></td>
+    </tr>
+      <th scope="row">Post</th>
+      <td colspan="2"><label>
+        <input type="text" name="textfield8" required pattern="[A-Z a-z.]{3,25}"/>
+      </label></td>
+    </tr>
+      <th scope="row">Pin</th>
+      <td colspan="2"><label>
+        <input type="text" name="textfield9" required pattern="[0-9]{6}" />
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Username</th>
+      <td colspan="2"><label>
+        <input type="text" name="textfield4" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Password</th>
+      <td colspan="2"><label>
+        <input type="text" name="textfield5" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" required />
+      </label></td>
+    </tr>
+    <tr>
+      <th colspan="3" scope="row"><label>
+        <input type="submit" name="Submit" value="ADD" class="btn btn-danger"/>
+      </label></th>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

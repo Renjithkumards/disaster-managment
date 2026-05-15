@@ -1,0 +1,42 @@
+{% extends 'volunteer home/volunteerindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="\searchdate">
+  <table width="200" border="1" class="table table-striped">
+    <tr>
+      <td>date</td>
+      <td colspan="2"><label>
+        <input type="date" name="textfield" required/>
+      </label></td>
+      <td colspan="2"><label>
+        <input type="submit" name="Submit" value="Search" class="btn btn-secondary"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td>name</td>
+      <td>Item</td>
+      <td>qty</td>
+      <td>date</td>
+      <td>address</td>
+    </tr>
+                  {% for i in val %}
+
+    <tr>
+      <td>&nbsp;{{ i.Public.First_name }}{{ i.Public.Last_name }}</td>
+      <td>&nbsp;{{ i.NEEDS.Product.Product_name }}<br>{{ i.NEEDS.Product.Category }}</td>
+      <td>&nbsp;{{ i.Quantity }}</td>
+      <td>&nbsp;{{ i.Date }}</td>
+      <td>&nbsp;{{ i.Public.Place }}<br>{{ i.Public.Pin }}<br>{{ i.Public.Post }}<br></td>
+        {% if i.status == "pending" %}
+    <td><a href="/collect_goods_update/{{ i.id }}" class="btn btn-outline-info">Collect</a> </td>
+    {% else %}
+    <td>collected</td>
+    {% endif %}
+    </tr>
+                  {% endfor %}
+
+  </table>
+</form>
+</body>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'camp coordinator home/campcoordinatorindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="addmemberpost" enctype="multipart/form-data">
+  <table width="200" border="1" class="table table-striped">
+    <tr>
+      <td>first name </td>
+      <td colspan="2"><label>
+        <input type="text" name="textfield" required pattern="[A-Z a-z.]{3,25}" />
+      </label></td>
+    </tr>
+    <tr>
+      <td>last name </td>
+      <td colspan="2"><label>
+        <input type="text" name="textfield2" required pattern="[A-Z a-z.]{1,25}" />
+      </label></td>
+    </tr>
+    <tr>
+      <td>gender</td>
+      <td><label>
+        <input name="radiobutton" type="radio" value="male" checked="checked" />
+      m</label></td>
+      <td><label>
+        <input name="radiobutton" type="radio" value="female"  />
+      f</label></td>
+    </tr>
+    <tr>
+      <td>age</td>
+      <td colspan="2"><label>
+        <input type="text" name="textfield3" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <td>image</td>
+      <td colspan="2"><label>
+        <input type="file" name="file" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <td>Aadhar id </td>
+      <td colspan="2"><label>
+        <input type="file" name="textfield5" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <td>phone</td>
+      <td colspan="2"><label>
+        <input type="text" name="textfield6" required pattern="[6789][0-9]{9}"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td height="23" colspan="3" align="center"><label>
+        <input type="submit" name="Submit" value="add" class="btn btn-danger"/>
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

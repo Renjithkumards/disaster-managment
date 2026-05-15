@@ -1,0 +1,33 @@
+{% extends 'emergency response team/emergencyindex.html' %}
+{% block body %}
+
+
+<body>
+<form id="form1" name="form1" method="post" action="">
+  <table width="200" border="1" class="table table-striped">
+
+    <tr>
+      <td>Alert</td>
+      <td>date</td>
+      <td>Location</td>
+      <td> </td>
+    </tr>
+      {% for i in val %}
+    <tr>
+      <td>&nbsp;{{ i.Alert }}</td>
+      <td>&nbsp;{{ i.Date }}</td>
+      <td>&nbsp;{{ i.Latitude }} <br>{{ i.Longitude }}</td>
+      <td><a href="https://maps.google.com/?q={{ i.Latitude }},{{ i.Longitude }}">track</a></td>
+
+    </tr>
+      {% endfor %}
+
+
+  <tr>
+      <th colspan="7" scope="row"><a href="add_alert_ert">ADD</a></th>
+    </tr>
+  </table>
+</form>
+</body>
+{#</html>#}
+{% endblock %}

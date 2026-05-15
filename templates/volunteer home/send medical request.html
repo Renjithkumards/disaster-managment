@@ -1,0 +1,66 @@
+{% extends 'volunteer home/volunteerindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="\search_service">
+{#  <table width="200" border="1" class="table table-striped">#}
+{#    <tr>#}
+{#      <td>service</td>#}
+{#      <td><label>#}
+{#        <input type="text" name="textfield" />#}
+{#      </label></td>#}
+{#      <td><label>#}
+{#        <input type="submit" name="Submit" value="search" class="btn btn-secondary"/>#}
+{#      </label></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <td>service</td>#}
+{#      <td><div align="center">status</div></td>#}
+{#      <td>&nbsp;</td>#}
+{#    </tr>#}
+{#                  {% for i in val %}#}
+{##}
+{#    <tr>#}
+{#      <td>{{ i.Service }}&nbsp;</td>#}
+{#      <td>{{ i.Status }}</td>#}
+{#      <td height="29"><a href="delete_service/{{ i.id }}#about" class="btn btn-success">delete</a>#}
+{#      <a href="edit_service/{{ i.id }}#about" class="btn btn-primary">edit</a></td>#}
+{#    </tr>#}
+{#                  {% endfor  %}#}
+{##}
+{#    <tr>#}
+{#      <td colspan="3"><label></label>#}
+{#      <div align="center">#}
+{#       <a href="/add_service#about" class="btn btn-danger" >add</a>#}
+{#      </div></td>#}
+{#    </tr>#}
+{#  </table>#}
+
+
+     <table width="200" border="1"class="table table-striped">
+    <tr>
+        <td>Camp Info</td>
+      <td>Medical need </td>
+      <td>Details</td>
+      <td>Date</td>
+      <td>&nbsp;</td>
+    </tr>
+                  {% for i in val %}
+
+    <tr>
+    <td>{{ i.Camp_coordinator.Camp.Camp_Name }}<br>{{ i.Camp_coordinator.Camp.Place }}<br>{{ i.Camp_coordinator.Camp.Pin }}<br>{{ i.Camp_coordinator.Camp.Post }}</td>
+      <td>{{ i.Medical_need }}</td>
+      <td>&nbsp;{{ i.Details }}</td>
+      <td>&nbsp;{{ i.Date }}</td>
+{#      <td><a href="deletemedicalsupport/{{ i.id }}#about"class="btn btn-success">completed</a></td>#}
+    </tr>
+                  {% endfor  %}
+
+    <tr>
+{#      <td colspan="5"><div align="center"><a href="add_medical_need#about"class="btn btn-danger">ADD</a></div></td>#}
+    </tr>
+  </table>
+
+</form>
+</body>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'volunteer home/volunteerindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="\add_service_post">
+  <table width="200" border="1" class="table table-striped">
+    <tr>
+      <td width="131">service</td>
+      <td width="53"><label>
+{#        <input type="text" name="textfield" required/>#}
+
+          <textarea name="textfield" required></textarea>
+      </label></td>
+    </tr>
+    <tr>
+      <td>status</td>
+      <td><label>
+        <input type="text" name="textfield2" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <td colspan="2"><label>
+        <div align="center">
+          <input type="submit" name="Submit" value="add" class="btn btn-danger"/>
+          </div>
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

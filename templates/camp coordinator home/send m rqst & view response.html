@@ -1,0 +1,37 @@
+{% extends 'camp coordinator home/campcoordinatorindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="\search_date_rqst#about">
+  <table width="200" border="1"class="table table-striped">
+    <tr>
+      <td>Date</td>
+      <td><label>
+        <input type="date" name="textfield" required/>
+      </label></td>
+      <td><label>
+        <input type="submit" name="Submit" value="Search" class="btn btn-secondary"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td>Request</td>
+      <td>Status</td>
+      <td>Date</td>
+    </tr>
+            {% for i in val %}
+
+    <tr>
+      <td>{{ i.Request }}</td>
+      <td>{{ i.Status }}</td>
+      <td>{{ i.Date }}</td>
+    </tr>
+            {% endfor  %}
+{##}
+    <tr>
+      <td colspan="3" align="center"><a href="send_request#about"class="btn btn-dark">send</a>
+      </td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

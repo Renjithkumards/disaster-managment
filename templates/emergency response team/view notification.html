@@ -1,0 +1,27 @@
+{% extends 'emergency response team/emergencyindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="search_date_noti#about">
+  <table width="200" border="1"class="table table-striped">
+    <tr>
+      <td colspan="2">date:
+        <input type="date" name="textfield" required/>
+
+        <input type="submit" name="Submit" value="Search" class="btn btn-secondary"/>
+  </td>
+    </tr>
+    <tr>
+      <td>notification</td>
+      <td>date</td>
+    </tr>
+      {% for i in val %}
+    <tr>
+      <td>&nbsp;{{ i.Notification }}</td>
+      <td>{{ i.Date }}</td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}

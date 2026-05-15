@@ -1,0 +1,40 @@
+{% extends 'camp coordinator home/campcoordinatorindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="\search_product#about">
+  <table width="200" border="1"class="table table-striped">
+    <tr>
+      <th scope="row"><p>product</p>      </th>
+      <td colspan="2"><label>
+        <input type="text" name="textfield" />
+      </label></td>
+      <td colspan="2"><label>
+        <input type="submit" name="Submit" value="search"class="btn btn-secondary" />
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">product</th>
+      <td>image</td>
+      <td>category</td>
+      <td>qty</td>
+      <td>&nbsp;</td>
+    </tr>
+        {% for i in val %}
+    <tr>
+      <td>{{ i.Product_name }}</td>
+      <td><img src="{{ i.Image.url }}" width="100" height="100"/> </td>
+      <td>{{ i.Category }}</td>
+      <td>{{i.Quantity }}</td>
+      <td><a href="/delete_product/{{ i.id }}#about"class="btn btn-success">delete</a>
+      <a href="/edit_product/{{ i.id }}#about" class="btn btn-primary">edit</a></td>
+    </tr>
+            {% endfor  %}
+      <th colspan="5" scope="row"><label>
+        <a href="/add#about"class="btn btn-danger">add new</a>
+      </label></th>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

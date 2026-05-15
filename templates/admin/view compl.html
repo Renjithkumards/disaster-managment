@@ -1,0 +1,42 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{%  extends 'admin/admin_index.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="search_date#about">
+  <table width="200" border="1"class="table table-striped">
+    <tr>
+      <th scope="row">Date</th>
+      <td colspan="2"><label>
+        <input type="date" name="textfield" required/>
+      </label></td>
+      <td><label>
+        <input type="submit" name="Submit" value="Search" class="btn btn-secondary" />
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Complaint</th>
+      <td>Date</td>
+
+      <td>Username</td>
+        <td>Reply</td>
+    </tr>
+      {% for i in val %}
+
+    <tr>
+      <th scope="row">&nbsp;{{ i.Complaint }}</th>
+      <td>&nbsp;{{ i.Date }}</td>
+
+      <td>&nbsp;{{ i.LOGIN.Username }}</td>
+        <td><a href="/send_reply/{{ i.id }}#about" class="btn btn-info">Reply</a></td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}

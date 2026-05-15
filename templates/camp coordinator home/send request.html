@@ -1,0 +1,27 @@
+{% extends 'camp coordinator home/campcoordinatorindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="send_request_post">
+  <table width="200" border="1" class="table table-striped">
+    <tr>
+      <td>request</td>
+      <td><label>
+          <textarea cols="50" rows="5" name="textfield" ></textarea>
+      </label></td>
+    </tr>
+    <tr>
+      <td>date</td>
+      <td><label>
+        <input type="date" name="textfield2" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <td colspan="2"><label>
+        <input name="Submit" type="submit" value="send" class="btn btn-dark"/>
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

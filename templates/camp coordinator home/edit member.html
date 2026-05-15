@@ -1,0 +1,59 @@
+{% extends 'camp coordinator home/campcoordinatorindex.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="\edit_member_post" enctype="multipart/form-data">
+  <table width="200" border="1" class="table table-striped">
+    <tr>
+      <td>first name </td>
+      <td colspan="2"><label>
+        <input type="text" name="textfield" value="{{ val.First_name }}"  required pattern="[A-Z a-z.]{3,25}"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td>last name </td>
+      <td colspan="2"><label>
+        <input type="text" name="textfield2" value="{{ val.Last_name }}"required pattern="[A-Z a-z.]{1,25}"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td>gender</td>
+      <td><label>
+        <input name="radiobutton" type="radio" value="male"  {% if val.Gender == 'male'  %}checked{% endif %}/>m
+      </label></td>
+      <td><label>
+        <input name="radiobutton" type="radio" value="female" {% if val.Gender == 'female' %}checked{% endif %} />f
+      </label></td>
+    </tr>
+    <tr>
+      <td>age</td>
+      <td colspan="2"><label>
+        <input type="text" name="textfield3" value="{{ val.Age }}" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <td>image</td>
+      <td colspan="2"><label>
+        <input type="file" name="file" value="{{ val.Image }}" /><img src="{{ val.Image.url }}"height="100" width="100">
+      </label></td>
+    </tr>
+    <tr>
+      <td>id mark </td>
+      <td colspan="2"><label>
+        <input type="text" name="textfield5" value="{{ val.Id_mark }}" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <td>phone</td>
+      <td colspan="2"><label>
+        <input type="text" name="textfield6" value="{{ val.Phone }}"required pattern="[6789][0-9]{9}"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td height="23" colspan="3"><label>
+        <input type="submit" name="Submit" value="edit"class="btn btn-primary" />
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'camp coordinator home/campcoordinatorindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="\searchneeds#about">
+  <table width="200" border="1"class="table table-striped">
+    <tr>
+      <td colspan="2">type</td>
+      <td colspan="2"><label>
+        <select name="select">
+            {% for i in val1 %}
+            <option {% if category == i.Product.Category %} selected {% endif %}>
+                {{ i.Product.Category }}
+            </option>
+            {% endfor %}
+        </select>
+      </label></td>
+      <td colspan="2"><label>
+        <input type="submit" name="Submit" value="Search" class="btn btn-secondary" />
+      </label></td>
+    </tr>
+    <tr>
+      <td>name</td>
+      <td>Category</td>
+      <td>qty</td>
+      <td>date</td>
+      <td>status</td>
+      <td>&nbsp;</td>
+    </tr>
+            {% for i in val %}
+
+    <tr>
+      <td>{{ i.Product.Product_name }}&nbsp;</td>
+      <td>{{ i.Product.Category }}&nbsp;</td>
+      <td>{{ i.Quantity }}</td>
+      <td>{{ i.Date }}</td>
+      <td>{{ i.Status }}</td>
+      <td><a href="edit_needs/{{ i.id }}#about"class="btn btn-primary">edit</a>
+      <a href="deleteneed/{{ i.id }}#about"class="btn btn-success">delete</a></td>
+    </tr>
+            {% endfor  %}
+
+   <tr>
+      <th colspan="7" scope="row"><a href="/add_needs#about"class="btn btn-danger">add new</a></th>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

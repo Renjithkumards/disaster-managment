@@ -1,0 +1,29 @@
+{% extends 'volunteer home/volunteerindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="\edit_service_post">
+  <table width="200" border="1" class="table table-striped">
+    <tr>
+      <td width="131">service</td>
+      <td width="53"><label>
+        <input type="text" name="textfield" value="{{ val.Service }}"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td>status</td>
+      <td><label>
+        <input type="text" name="textfield2" value="{{ val.Status }}"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td colspan="2"><label>
+        <div align="center">
+          <input type="submit" name="Submit" value="edit" />
+          </div>
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

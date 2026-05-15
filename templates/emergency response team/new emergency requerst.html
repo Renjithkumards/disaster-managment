@@ -1,0 +1,41 @@
+{% extends 'emergency response team/emergencyindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="search_date_emgrqst#about">
+  <table width="200" border="1" class="table table-striped">
+    <tr>
+      <td>date</td>
+      <td colspan="2"><label>
+        <input type="date" name="textfield" />
+      </label></td>
+      <td colspan="2"><label>
+        <input type="submit" name="Submit" value="Search" class="btn btn-secondary"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td>request</td>
+      <td>date</td>
+      <td>time</td>
+      <td>person</td>
+      <td>status</td>
+    </tr>
+      {% for i in val %}
+    <tr>
+      <td>{{ i.Request}}</td>
+      <td>{{ i.Date }}</td>
+      <td>{{i.Time}}</td>
+      <td><a href="http://maps.google.com?q={{ i.Latitude }},{{ i.Longitude }}">track</a></td>
+        {% if i.Status == 'Pending' %}
+
+      <td><a href="accept_rqst/{{ i.id }}">accept</a></td>
+    {% else %}
+    <td>{{ i.Status }}</td>
+    {% endif %}
+    </tr>
+
+      {% endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}

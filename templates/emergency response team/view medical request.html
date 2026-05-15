@@ -1,0 +1,35 @@
+{% extends 'emergency response team/emergencyindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="search_date_medicalrqst#about">
+  <table width="200" border="1" class="table table-striped">
+    <tr>
+      <td>date</td>
+      <td ><label>
+        <input type="date" name="textfield"  required/>
+      </label></td>
+      <td ><label>
+        <input type="submit" name="Submit" value="search" class="btn btn-secondary"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td>medicine request </td>
+      <td>date</td>
+      <td>status</td>
+    </tr>
+       {% for i in val %}
+    <tr>
+      <td>{{ i.Request}}</td>
+      <td>{{ i.Date}}</td>
+        {% if i.Status == 'pending' %}
+      <td><a href="accept_medical_rqst/{{ i.id }}">accept</a></td>
+      {% else %}
+    <td>{{ i.Status }}</td>
+    {% endif %}
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}

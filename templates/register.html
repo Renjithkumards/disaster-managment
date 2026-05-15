@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form id="form10" name="form10" method="post" action="/register_post">
+  <table width="200" border="1">
+    <tr>
+      <td>Group name </td>
+      <td><label>
+        <input type="text" name="textfield" />
+        </label>
+      </td>
+    </tr>
+    <tr>
+      <td>Phone number1 </td>
+      <td><label>
+        <input type="text" name="textfield2" />
+        </label>
+      </td>
+    </tr>
+    <tr>
+      <td>Phone number2 </td>
+      <td><label>
+        <input type="text" name="textfield3" />
+        </label>
+      </td>
+    </tr>
+    <tr>
+      <td>Leader name </td>
+      <td><label>
+        <input type="text" name="textfield4" />
+        </label>
+      </td>
+    </tr>
+    <tr>
+      <td>Email</td>
+      <td><label>
+        <input type="text" name="textfield5" />
+        </label>
+      </td>
+    </tr>
+    <tr>
+      <td>Camp</td>
+      <td><label>
+        <select name="select">
+            {% for i in val %}
+            <option value="{{ i.id }}">{{ i.Camp_Name }}</option>
+            {% endfor %}
+        </select>
+        </label>
+      </td>
+    </tr>
+    <tr>
+      <td>Username</td>
+      <td><label>
+        <input type="text" name="textfield6" />
+        </label>
+      </td>
+    </tr>
+    <tr>
+      <td>Password</td>
+      <td><label>
+        <input type="text" name="textfield7" />
+        </label>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2"><label> </label>
+          <div align="center">
+            <input type="submit" name="Submit" value="Register" />
+        </div></td>
+    </tr>
+  </table>
+</form>
+</body>
+</html>

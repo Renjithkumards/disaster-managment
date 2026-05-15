@@ -1,0 +1,39 @@
+{% extends 'camp coordinator home/campcoordinatorindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="/edit_product_post" enctype="multipart/form-data">
+  <table width="200" border="1" class="table table-striped">
+    <tr>
+      <th scope="row"><p>product</p>      </th>
+      <td><label>
+        <input type="text" name="textfield" value="{{ val.Product_name }}" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">image</th>
+      <td><label>
+        <input type="file" name="file" value="{{ val.Image }}"/><img src="{{ val.Image.url }}"height="100" width="100">
+      </label></td>
+    </tr>
+    <tr>
+          <th scope="row">category</th>
+      <td><label>
+        <input type="text" name="textfield3" value="{{ val.Category }}" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">qty</th>
+      <td><label>
+        <input type="text" name="textfield4" value="{{ val.Quantity }}" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <th colspan="2" scope="row"><label>
+        <input type="submit" name="Submit" value="edit" class="btn btn-primary"/>
+      </label></th>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

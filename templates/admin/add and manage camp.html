@@ -1,0 +1,53 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{%  extends 'admin/admin_index.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="search_camp#about">
+  <table width="200" border="1"class="table table-striped">
+    <tr>
+      <th width="90" scope="row">campname</th>
+      <td colspan="4"><label>
+        <input type="text" name="textfield" />
+      </label></td>
+      <td colspan="4"><label>
+        <input name="Submit" type="submit" value="search" class="btn btn-secondary" />
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">campname</th>
+      <td width="6">Place</td>
+      <td width="6">Post</td>
+      <td width="6">Pin</td>
+      <td width="6">Phone</td>
+      <td width="8">Email</td>
+      <td width="8">Latitude</td>
+      <td width="6">Longitude</td>
+      <td width="10">&nbsp;</td>
+    </tr>
+      {% for i in val %}
+    <tr>
+      <td>&nbsp;{{ i.Camp_Name }}</td>
+      <td >{{ i.Place }}</td>
+      <td>&nbsp;{{ i.Post }}</td>
+      <td >&nbsp;{{ i.Pin }}</td>
+      <td >&nbsp;{{ i.Phone }}</td>
+        <td >&nbsp;{{ i.Email }}</td>
+      <td >&nbsp;{{ i.Latitude  }}</td>
+      <td >&nbsp;{{ i.Longitude }}</td>
+      <td><a href="editcamp/{{ i.id }}#about"class="btn btn-primary">Edit</a><br>
+          <a href="delete_camp/{{ i.id }}#about"class="btn btn-success">Delete</a></td>
+    </tr>
+      {% endfor %}
+    <tr>
+      <th colspan="9" scope="row"><a href="add_camp#about"class="btn btn-danger">ADD</a></th>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}
